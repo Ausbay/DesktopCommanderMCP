@@ -119,7 +119,14 @@
         "registration_exit_code": 0,
         "archive": "sharezip-desktop-commander-windows-v3.zip",
         "log": "package-v3.log",
-        "verification": "pending"
+        "verification": "pending",
+        "last_observation": {
+          "state": "Running",
+          "last_task_result": 267009,
+          "archive_bytes": 41891840,
+          "log": "not created",
+          "verification": "pending"
+        }
       }
     },
     "requires_node": "22.12 or later",
