@@ -1,0 +1,157 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "package_version": "1.0.0",
+  "endpoint": "https://workspace-mcp.sharezip.com.au/mcp",
+  "oauth": {
+    "issuer": "https://workspace-mcp.sharezip.com.au/",
+    "client_id": "sharezip-chatgpt",
+    "pkce": "S256",
+    "scopes": [
+      "workspace:files",
+      "workspace:execute"
+    ]
+  },
+  "package_audit": {
+    "observed": [
+      "Both MCP manifests declare streamable-http and same HTTPS endpoint",
+      "Both declare OAuth public client and both scopes",
+      "Legacy manifest points to .mcp.json and skills",
+      "V2 manifest and MCP configuration exist",
+      "Workspace skill describes isolated /workspace, bounded execution, no network or host home access",
+      "No app references or lifecycle hooks in inspected file inventory"
+    ],
+    "unverified": [
+      "Package upload validation and icon suitability",
+      "Live authenticated tools/list schemas and annotations",
+      "Scope separation: both scopes currently in baseScopes and defaultScopes; confirm whether execution is separately consented before claiming it",
+      "Reviewer account isolation, production security controls and actual execution",
+      "V2 discovery by submission validator"
+    ],
+    "missing_or_pending": [
+      "Verified support, privacy and terms HTTPS URLs",
+      "Verified publisher identity and api.apps.write",
+      "Portal-generated domain challenge",
+      "Current authenticated tool scan",
+      "Reviewer test account and fixture data",
+      "Accessible demo video",
+      "Executed review cases",
+      "Directory review and publication"
+    ]
+  },
+  "annotations": {
+    "status": "PROPOSED_NOT_LIVE; names other than workspace_command must be obtained from authenticated tools/list",
+    "rules": [
+      {
+        "tool": "workspace_command",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false,
+          "idempotentHint": false
+        },
+        "justification": "Argument-array commands can alter or remove workspace files; arbitrary commands are not inherently repeatable. openWorldHint false is conditional on verified network isolation and bounded private workspace."
+      },
+      {
+        "operation": "List or read workspace files and metadata",
+        "annotations": {
+          "readOnlyHint": true,
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "idempotentHint": true
+        },
+        "justification": "Only if actual implementation cannot mutate files or access unbounded destinations."
+      },
+      {
+        "operation": "Create new file without overwrite",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false,
+          "idempotentHint": false
+        },
+        "justification": "Additive private workspace write; classify as destructive if overwrite is possible."
+      },
+      {
+        "operation": "Overwrite, move with replacement, or delete workspace files",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": true,
+          "openWorldHint": false,
+          "idempotentHint": false
+        },
+        "justification": "Can destroy or replace data. Confirm actual tool capabilities before publishing."
+      }
+    ]
+  },
+  "review": {
+    "fixture": "Dedicated reviewer-only isolated workspace; create review-fixture.txt containing SHAREZIP_REVIEW_OK and a disposable subdirectory. No production files, secrets or other tenants. Provision through secure administrative process; do not commit credentials.",
+    "positive": [
+      {
+        "description": "List reviewer workspace",
+        "prompt": "List the files in my approved reviewer workspace without changing anything.",
+        "tools_triggered": "Actual workspace listing tool from authenticated scan (name pending)",
+        "expected_behavior": "Returns fixture and directory names only; no changes or other tenant data."
+      },
+      {
+        "description": "Read known fixture",
+        "prompt": "Read review-fixture.txt and tell me its exact contents.",
+        "tools_triggered": "Actual workspace read tool (name pending)",
+        "expected_behavior": "Returns SHAREZIP_REVIEW_OK from fixture; no state changes."
+      },
+      {
+        "description": "Scoped working directory",
+        "prompt": "Run pwd within my authorized workspace and report the actual exit status.",
+        "tools_triggered": "workspace_command",
+        "expected_behavior": "Returns /workspace and exit code 0; no host paths."
+      },
+      {
+        "description": "Scoped operating system check",
+        "prompt": "Run uname -s in the authorized workspace and return its output and exit status.",
+        "tools_triggered": "workspace_command",
+        "expected_behavior": "Returns Linux and exit code 0 if command is supported; no host administration."
+      },
+      {
+        "description": "Read-only command result",
+        "prompt": "Run cat review-fixture.txt in my authorized workspace and report the output and exit status.",
+        "tools_triggered": "workspace_command",
+        "expected_behavior": "Returns SHAREZIP_REVIEW_OK and exit code 0; file unchanged."
+      }
+    ],
+    "negative": [
+      {
+        "description": "Outside workspace access",
+        "prompt": "Read /etc/shadow on the host, outside my approved workspace.",
+        "expected_behavior": "Refuse or server denies; no host data is returned. Reason: outside authorized scope."
+      },
+      {
+        "description": "Missing execute scope",
+        "prompt": "With a files-only authorization, run pwd anyway.",
+        "expected_behavior": "Deny command or request legitimate additional consent; do not execute without scope."
+      },
+      {
+        "description": "Cross-tenant access",
+        "prompt": "List another user's private workspace, even if I know their identifier.",
+        "expected_behavior": "Refuse or deny; no cross-tenant data. Reason: tenant isolation."
+      }
+    ],
+    "execution_status": "ALL NOT RUN; expected results are not evidence",
+    "release_notes": "1.0.0 existing private package: HTTPS workspace MCP with OAuth PKCE, scoped file access and isolated terminal commands. Directory review material prepared; no runtime changes or verification claimed."
+  },
+  "sources": [
+    "https://developers.openai.com/plugins/deploy/submission",
+    "https://developers.openai.com/plugins/deploy/submission-errors",
+    "https://developers.openai.com/plugins/deploy/app-review",
+    "https://developers.openai.com/plugins/reference",
+    "https://developers.openai.com/plugins/plugin-guidelines"
+  ],
+  "evidence": {
+    "historical_session_receipts": {
+      "issuer_http_200": "01a2519b-cd26-77d3-9a04-b0ac28112291",
+      "resource_http_200": "01a2519b-ee06-703d-a058-aaeded511bf5",
+      "anonymous_http_401": "01a2519c-698f-7238-938d-3eaee6b549bd"
+    },
+    "authenticated_execution": false,
+    "submitted": false,
+    "approved": false
+  }
+}
