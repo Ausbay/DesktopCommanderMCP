@@ -1,6 +1,6 @@
 {
   "project": "ShareZip Desktop Commander",
-  "phase": "standalone local launchers verified",
+  "phase": "local distributions verified",
   "branding_document_commit": "c643301175e56e0132e9da44775d06b5176e447f",
   "devices": {
     "debian": {
@@ -20,7 +20,7 @@
     "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Read durable Windows packaging task status and log; verify checksum and extracted MCP receipts.",
+  "next": "Publish matching security dependency files to GitHub if needed; browser dependency completion remains unverified; no plugin requested.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -106,7 +106,7 @@
     "windows": {
       "pid": 41548,
       "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows.zip",
-      "status": "Both archive attempts failed; installed application remains verified",
+      "status": "PASS archive, extraction, MCP hostname and exit",
       "replacement": {
         "pid": 16532,
         "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows-v2.tar.gz",
@@ -127,9 +127,20 @@
           "log": "not created",
           "verification": "pending"
         }
+      },
+      "final": {
+        "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows-v3.zip",
+        "bytes": 84218046,
+        "sha256": "329043F5DD61C7A6CDFB755FE0179A3792D30FFDC0CBF5E9A4B63521A6B22501",
+        "scheduled_task_exit": 0,
+        "tools": 25,
+        "hostname": "Kells",
+        "terminal_pid": 31172,
+        "verification_pid": 28876,
+        "verification_exit": 0
       }
     },
     "requires_node": "22.12 or later",
-    "extraction_smoke_test": "pending"
+    "extraction_smoke_test": "PASS both platforms terminal"
   }
 }
