@@ -20,5 +20,18 @@
     "owner_authentication": "pending",
     "existing_services": "not modified"
   },
-  "next": "Read build process outputs, verify local stdio MCP and owner access, then complete branding and installation."
+  "next": "Transfer lockfile with larger chunks or authenticated git transport; verify hash, commit both dependency files, sync Windows, test custom MCP stdio.",
+  "security": {
+    "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
+    "critical": 0,
+    "total": 18,
+    "debian_build": "PASS exit 0",
+    "package_blob": "015b891eddf74269fb412d9223417fdc0c79c051",
+    "lockfile_expected_blob": "4956d58642b10faa8f96cf41ce9497c1a17a9dca",
+    "remote_transfer": "partial; lockfile transfer tool-call limit; main dependency files unchanged"
+  },
+  "branding": {
+    "commit": "8538e4e87775fa8a66f6fe931ea4045bee9c16f8",
+    "windows_build": "PASS exit 0 before security update"
+  }
 }
