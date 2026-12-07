@@ -20,7 +20,7 @@
     "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Synchronize security lockfile, verify owner-only configuration and configure local MCP clients; no plugin requested.",
+  "next": "Read Windows PID 14760, verify ACLs and both launchers via stdio, transfer dependency files to GitHub.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -53,5 +53,21 @@
       "result": "PASS",
       "exit_code": 0
     }
+  },
+  "local_installation": {
+    "config_commit": "e1e7578cf7710afa490562a5ed23e3708d4c772c",
+    "debian": {
+      "build": "PASS exit 0",
+      "launcher": "~/.local/bin/sharezip-desktop-commander",
+      "directory_mode": "700 requested and command chain succeeded"
+    },
+    "windows": {
+      "security_hash_match": true,
+      "critical": 0,
+      "total": 18,
+      "build_pid": 14760,
+      "status": "rebuild and ACL verification pending"
+    },
+    "remote_dependency_commit": "pending"
   }
 }
