@@ -1,0 +1,15 @@
+[Unit]
+Description=ShareZip Workspace MCP dedicated Cloudflare Tunnel
+After=network-online.target sharezip-workspace-mcp.service
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart=/home/rohan/.local/bin/cloudflared tunnel --no-autoupdate run --token-file /home/rohan/ShareZip/WorkspaceMCP/tunnel.token
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadOnlyPaths=/home/rohan/ShareZip/WorkspaceMCP/tunnel.token
+[Install]
+WantedBy=default.target
