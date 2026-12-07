@@ -1,6 +1,6 @@
 {
   "project": "ShareZip Desktop Commander",
-  "phase": "custom local MCP verified",
+  "phase": "standalone local launchers verified",
   "branding_document_commit": "c643301175e56e0132e9da44775d06b5176e447f",
   "devices": {
     "debian": {
@@ -20,7 +20,7 @@
     "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Read Windows PID 14760, verify ACLs and both launchers via stdio, transfer dependency files to GitHub.",
+  "next": "Publish matching dependency files to GitHub; verify remaining browser dependency and clean shutdown.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -59,14 +59,29 @@
     "debian": {
       "build": "PASS exit 0",
       "launcher": "~/.local/bin/sharezip-desktop-commander",
-      "directory_mode": "700 requested and command chain succeeded"
+      "directory_mode": "700 requested and command chain succeeded",
+      "launcher_test": {
+        "tools": 25,
+        "hostname": "debian",
+        "pid": 629358,
+        "result": "PASS terminal; Chrome download and client shutdown not verified",
+        "permissions": "700 directories and launcher; 600 config files"
+      }
     },
     "windows": {
       "security_hash_match": true,
       "critical": 0,
       "total": 18,
       "build_pid": 14760,
-      "status": "rebuild and ACL verification pending"
+      "status": "build PASS exit 0",
+      "launcher_test": {
+        "tools": 25,
+        "hostname": "Kells",
+        "pid": 38692,
+        "exit_code": 0,
+        "result": "PASS",
+        "acl": "Rohan, SYSTEM, Administrators"
+      }
     },
     "remote_dependency_commit": "pending"
   }
