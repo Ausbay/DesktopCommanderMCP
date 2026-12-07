@@ -20,7 +20,7 @@
     "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Publish matching dependency files to GitHub; verify remaining browser dependency and clean shutdown.",
+  "next": "Package Windows using a durable local scheduled process or smaller archives; verify complete archive and extraction before release.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -100,17 +100,17 @@
         "tools": 25,
         "hostname": "debian",
         "pid": 629504,
-        "shutdown": "pending"
+        "shutdown": "PASS client exit 0, Chrome download completion unverified"
       }
     },
     "windows": {
       "pid": 41548,
       "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows.zip",
-      "status": "ZIP decompression failed (-5); replacement TAR.GZ started",
+      "status": "Both archive attempts failed; installed application remains verified",
       "replacement": {
         "pid": 16532,
         "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows-v2.tar.gz",
-        "status": "pending"
+        "status": "FAIL truncated input file, 13639680 bytes"
       }
     },
     "requires_node": "22.12 or later",
