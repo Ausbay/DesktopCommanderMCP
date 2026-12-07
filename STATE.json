@@ -156,5 +156,41 @@
       "launcher": "verified previously"
     },
     "original": "preserved"
+  },
+  "workspace_mcp": {
+    "date": "2026-12-07",
+    "device": "debian",
+    "deployment": "localhost-only",
+    "path": "/home/rohan/ShareZip/WorkspaceMCP",
+    "port": 18769,
+    "service": "sharezip-workspace-mcp.service",
+    "systemd_enabled": true,
+    "account_scope": "Share Zip exclusively; Cloudflare not modified",
+    "auth": "separate encrypted OAuth grant store; owner allowlist; PKCE S256; existing local owner token separate from other services",
+    "checkpoints": {
+      "python_compilation": "PASS",
+      "directory_list": "PASS",
+      "file_read": "PASS",
+      "file_create": "PASS",
+      "file_edit": "PASS",
+      "traversal_denial": "PASS",
+      "symlink_denial": "PASS",
+      "exclusive_create": "PASS",
+      "unauthorized_mcp_http": "PASS HTTP 401",
+      "oauth_metadata": "PASS HTTP 200",
+      "authenticated_tools_list": "PASS HTTP 200; four tools",
+      "systemd_reboot_persistence": "enabled; reboot itself not tested",
+      "secure_https": "NOT DEPLOYED",
+      "private_plugin": "NOT CREATED",
+      "device_authorization_end_to_end": "NOT TESTED",
+      "oauth_full_pkce_flow": "NOT RETESTED for port 18769"
+    },
+    "github_source_commits": [
+      "b7cba299f46518a8482aff094b9e822976c81b9a",
+      "8090b2415d87046109761a69a5f5548562ab2ecf",
+      "2ac636aa82c1f1af41f1632ea6597ded8b701c33",
+      "f1bd253d270e4762e84455cec206eb07382b0604"
+    ],
+    "next": "Verify device-auth and full PKCE flow; configure protected HTTPS only in Share Zip Cloudflare account; create private ChatGPT plugin; verify remote read/write."
   }
 }
