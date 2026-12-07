@@ -181,14 +181,17 @@
       "authenticated_tools_list": "PASS HTTP 200; four tools",
       "systemd_reboot_persistence": "enabled; reboot itself not tested",
       "secure_https": "PASS; dedicated healthy tunnel connection and public OAuth metadata HTTP 200",
-      "private_plugin": "NOT CREATED; plugin auth client registration/credential handoff not yet configured",
+      "private_plugin": "PASS created; owner connection pending",
       "device_authorization_end_to_end": "NOT VERIFIED; this server exposes OAuth authorization-code + PKCE, not OAuth device-code grant",
       "oauth_full_pkce_flow": "NOT RETESTED for port 18769",
       "external_issuer_and_resource_audience": "PASS; HTTPS issuer and resource URL",
       "host_header_security": "PASS; explicit DNS-rebinding allowed host and origin allowlists",
       "authenticated_remote_workspace_operations": "PASS; remote HTTPS create/read/edit/read, HTTP 200",
       "oauth_pkce_s256": "PASS; live authorization request, owner-consent flow, state validation, code exchange with verifier, bearer tools/list. Test used a temporary test password hash and restored original owner password hash.",
-      "owner_password": "Original password hash restored unchanged after PKCE test"
+      "owner_password": "Original password hash restored unchanged after PKCE test",
+      "chatgpt_client_registration": "PASS",
+      "scoped_terminal_local": "PASS",
+      "chatgpt_end_to_end": "PENDING_USER_CONSENT"
     },
     "github_source_commits": [
       "b7cba299f46518a8482aff094b9e822976c81b9a",
@@ -196,7 +199,7 @@
       "2ac636aa82c1f1af41f1632ea6597ded8b701c33",
       "f1bd253d270e4762e84455cec206eb07382b0604"
     ],
-    "next": "Implement supported ChatGPT private plugin OAuth client registration and verify device authorization or explicitly document unsupported grant before final plugin release.",
+    "next": "Owner connects private ShareZip Workspace MCP plugin and approves workspace scopes; verify actual authenticated workspace_command, then implement separately authorized deployment/failover jobs without expanding the isolated terminal to host-wide access.",
     "hostname": "workspace-mcp.sharezip.com.au",
     "tunnel_id": "500a13d5-14cf-4995-a851-a4f4bdcc876f",
     "tunnel_service": "sharezip-workspace-mcp-tunnel.service",
@@ -213,6 +216,72 @@
       "exact_worker_bypass_route": "a5463f9354bd402bbbad12ca0056d46e",
       "existing_tunnels_and_routes": "preserved"
     },
-    "github_latest": "e0372ee117e66c0b0ffbb83f71fb488162956822"
+    "github_latest": "e0372ee117e66c0b0ffbb83f71fb488162956822",
+    "chatgpt_private_connector": {
+      "date": "2026-12-08",
+      "status": "deployed_private_plugin_owner_consent_pending",
+      "endpoint": "https://workspace-mcp.sharezip.com.au/mcp",
+      "plugin_id": "plugins_6b16ec4188188191844931244f3c478f",
+      "release_id": "pluginrel_6b16ec43dae48191a437782b9624703c",
+      "plugin_url": "https://chatgpt.com/plugins/plugins_6b16ec4188188191844931244f3c478f",
+      "version": "1.0.0",
+      "oauth": {
+        "client_id": "sharezip-chatgpt",
+        "authorization_code_pkce": "S256",
+        "callback": "https://chatgpt.com/connector_platform_oauth_redirect",
+        "issuer": "https://workspace-mcp.sharezip.com.au/",
+        "scopes": [
+          "workspace:files",
+          "workspace:execute"
+        ],
+        "public_metadata_fetch": "PASS",
+        "protected_resource_metadata_fetch": "PASS",
+        "anonymous_mcp_http": 401,
+        "owner_consent_scope_display": "PASS",
+        "actual_chatgpt_owner_login": "PENDING_USER_CONSENT"
+      },
+      "terminal": {
+        "scope": "workspace:execute",
+        "tool": "workspace_command",
+        "approved_root": "/home/rohan/ShareZip/WorkspaceMCP/workspace",
+        "sandbox": "bubblewrap",
+        "local_command_probe": {
+          "calculation": 42,
+          "cwd": "/workspace",
+          "host_home_visible": false,
+          "interfaces": [
+            "lo"
+          ]
+        },
+        "timeout_gate": "PASS",
+        "output_cap_bytes": 65536,
+        "anonymous_legacy_missing_scope_denied": "PASS in local scope-gate tests",
+        "host_administration": false,
+        "network": false,
+        "remote_chatgpt_command": "UNVERIFIED until owner connects",
+        "max_execution_seconds": 20
+      },
+      "source_commits": [
+        "73512b67e68dea59e4a44da3410301f8654395b0",
+        "7fac44f81f426ad6455887a304eb71ba4edf04d3",
+        "01b5b5bb878f48d0866a72a19fcddf5333a941b5",
+        "0091e96ccbbefb60833930b10ceb318eb3152ae9",
+        "91e6707baa0c6c47fab0bc209aa94ad859d3e3e2",
+        "5d48c75d08b73c390aedbec73cc521aeeaf93446"
+      ],
+      "remote_deployment": {
+        "service": "sharezip-workspace-mcp.service",
+        "rollback_backup": "/home/rohan/ShareZip/WorkspaceMCP/terminal-scope-backup-a3nyghsl",
+        "successful_probe_pid": 699299
+      },
+      "existing_services": "preserved; only Workspace MCP user service restarted",
+      "additional_workers": 0,
+      "additional_tunnels": 0,
+      "limitations": [
+        "Private plugin created and read back, but not authenticated in ChatGPT yet",
+        "Terminal intentionally restricted to isolated workspace; not a complete host administration replacement",
+        "Windows Kells remote access not connected through this plugin"
+      ]
+    }
   }
 }
