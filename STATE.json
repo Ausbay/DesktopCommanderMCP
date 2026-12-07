@@ -142,5 +142,19 @@
     },
     "requires_node": "22.12 or later",
     "extraction_smoke_test": "PASS both platforms terminal"
+  },
+  "client_registration": {
+    "windows": {
+      "codex": "registered; backup created",
+      "vscode": "registered; backup created",
+      "claude": "not changed",
+      "pid": 13960,
+      "live_client_handshake": "pending"
+    },
+    "debian": {
+      "standard_client_configs": "none found",
+      "launcher": "verified previously"
+    },
+    "original": "preserved"
   }
 }
