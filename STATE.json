@@ -1,0 +1,24 @@
+{
+  "project": "ShareZip Desktop Commander",
+  "phase": "build initiated",
+  "branding_document_commit": "c643301175e56e0132e9da44775d06b5176e447f",
+  "devices": {
+    "debian": {
+      "terminal": "PASS",
+      "node": "24.23.0",
+      "build_pid": 627756
+    },
+    "Kells": {
+      "terminal": "PASS",
+      "node": "26.13.0",
+      "build_pid": 9752
+    }
+  },
+  "gates": {
+    "custom_build": "pending",
+    "custom_mcp_execution": "pending",
+    "owner_authentication": "pending",
+    "existing_services": "not modified"
+  },
+  "next": "Read build process outputs, verify local stdio MCP and owner access, then complete branding and installation."
+}
