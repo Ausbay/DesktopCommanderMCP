@@ -1,0 +1,22 @@
+{
+  "status": "REVIEW_MATERIALS_COMMITTED_NOT_SUBMITTED",
+  "package_version": "1.0.0",
+  "materials_commit": "70c1bc3cec6109fea08a49058bb3fd32e0507006",
+  "materials_blob": "2021021f99bac2d69b3220662df8a981f078e7a4",
+  "verification": {
+    "positive_cases": 5,
+    "negative_cases": 3,
+    "review_cases_executed": 0,
+    "authenticated_tools_verified": false,
+    "submitted": false,
+    "approved": false
+  },
+  "next": [
+    "Provision dedicated reviewer workspace and account",
+    "Verify actual tool names and annotations with authenticated tools/list",
+    "Confirm scope consent separation",
+    "Complete listing URLs, developer verification, domain challenge and recording",
+    "Submit through official portal after successful scan and executed review cases"
+  ],
+  "infrastructure_changes": 0
+}
