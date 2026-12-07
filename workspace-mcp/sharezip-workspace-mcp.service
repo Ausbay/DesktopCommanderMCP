@@ -1,0 +1,16 @@
+[Unit]
+Description=ShareZip Workspace MCP (isolated localhost)
+After=network.target
+[Service]
+Type=simple
+WorkingDirectory=/home/rohan/ShareZip/WorkspaceMCP
+ExecStart=/home/rohan/ShareZip/Execution/venv/bin/python /home/rohan/ShareZip/WorkspaceMCP/server.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/home/rohan/ShareZip/WorkspaceMCP
+[Install]
+WantedBy=default.target
