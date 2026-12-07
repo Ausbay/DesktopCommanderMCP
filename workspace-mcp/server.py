@@ -4,6 +4,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
 from mcp.server.transport_security import TransportSecuritySettings
 from oauth_hardened import SecureOwnerOAuthProvider
+from chatgpt_compat import ChatGPTCompatibility
 
 ROOT=Path('/home/rohan/ShareZip/WorkspaceMCP/workspace')
 MAX_FILE=262144
@@ -100,7 +101,7 @@ def file_edit(path:str,content:str)->dict:
         except FileNotFoundError:pass
         os.close(parent)
 mcp.custom_route('/owner/consent',methods=['GET','POST'])(provider.consent)
-app=mcp.streamable_http_app()
+app=ChatGPTCompatibility(mcp.streamable_http_app())
 if __name__=='__main__':
     import uvicorn
     uvicorn.run(app,host='127.0.0.1',port=18769)
