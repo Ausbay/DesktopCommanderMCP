@@ -20,7 +20,7 @@
     "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Package Windows using a durable local scheduled process or smaller archives; verify complete archive and extraction before release.",
+  "next": "Read durable Windows packaging task status and log; verify checksum and extracted MCP receipts.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -111,6 +111,15 @@
         "pid": 16532,
         "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows-v2.tar.gz",
         "status": "FAIL truncated input file, 13639680 bytes"
+      },
+      "durable_task": {
+        "name": "ShareZipPackageV3",
+        "state": "Running",
+        "registration_pid": 30188,
+        "registration_exit_code": 0,
+        "archive": "sharezip-desktop-commander-windows-v3.zip",
+        "log": "package-v3.log",
+        "verification": "pending"
       }
     },
     "requires_node": "22.12 or later",
