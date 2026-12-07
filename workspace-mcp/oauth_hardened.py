@@ -18,7 +18,7 @@ from mcp.shared.auth import OAuthToken
 from oauth_provider import OwnerOAuthProvider
 
 BASE = Path('/home/rohan/ShareZip/WorkspaceMCP')
-RESOURCE = 'http://127.0.0.1:18769/mcp'
+RESOURCE = 'https://workspace-mcp.sharezip.com.au/mcp'
 KEYFILE = BASE / 'oauth_grants.key'
 DATAFILE = BASE / 'oauth_grants.enc'
 PASSWORD_HASH = BASE / 'owner_oauth_password.json'
