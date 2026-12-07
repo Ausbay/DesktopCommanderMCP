@@ -199,7 +199,7 @@
       "2ac636aa82c1f1af41f1632ea6597ded8b701c33",
       "f1bd253d270e4762e84455cec206eb07382b0604"
     ],
-    "next": "Owner connects private ShareZip Workspace MCP plugin and approves workspace scopes; verify actual authenticated workspace_command, then implement separately authorized deployment/failover jobs without expanding the isolated terminal to host-wide access.",
+    "next": "Connect private plugin through desktopcommander.sharezip.com.au/workspace and verify authenticated tools before deploying host administration and Debian failover.",
     "hostname": "workspace-mcp.sharezip.com.au",
     "tunnel_id": "500a13d5-14cf-4995-a851-a4f4bdcc876f",
     "tunnel_service": "sharezip-workspace-mcp-tunnel.service",
@@ -282,6 +282,41 @@
         "Terminal intentionally restricted to isolated workspace; not a complete host administration replacement",
         "Windows Kells remote access not connected through this plugin"
       ]
+    },
+    "desktop_commander_web": {
+      "status": "portal_deployed_and_https_verified_owner_consent_pending",
+      "portal": "https://desktopcommander.sharezip.com.au/",
+      "connection_page": "https://desktopcommander.sharezip.com.au/workspace",
+      "connection_metadata": "https://desktopcommander.sharezip.com.au/workspace/connection.json",
+      "downloads": "https://downloads.desktopcommander.sharezip.com.au/",
+      "canonical_mcp": "https://workspace-mcp.sharezip.com.au/mcp",
+      "plugin_id": "plugins_6b16ec4188188191844931244f3c478f",
+      "source": "workspace-mcp/web-portal.mjs",
+      "source_commit": "f143baaed88ef4ef6d794fe843707e8ab3f37027",
+      "account": "3976c4305b0ea11ce949ca034ac7c89c",
+      "worker": "desktop-commander-relay",
+      "upload_deployment_id": "1a53462d0eda4ce09fbe8c6f3592fed5",
+      "deployment_id": "744a701c-6501-40fc-9be3-7729d590e882",
+      "version_id": "1a53462d-0eda-4ce0-9fbe-8c6f3592fed5",
+      "rollback_version": "1a744245-2687-43fb-ba60-3db890870c9e",
+      "checks": {
+        "portal_page": "PASS live HTML contains new Workspace MCP card",
+        "connection_page": "PASS live HTML",
+        "connection_json": "PASS canonical endpoint and plugin link",
+        "relay_health": "PASS",
+        "anonymous_devices_http": 401,
+        "downloads_page": "PASS live release page",
+        "bindings_preserved": true,
+        "compatibility_preserved": true,
+        "authenticated_chatgpt_tools": "PENDING_USER_CONSENT",
+        "paired_device_execution": "NOT_RETESTED",
+        "installer_binary_checks": "NOT_RETESTED"
+      },
+      "commercial_desktop_commander_calls": 0,
+      "new_workers": 0,
+      "new_tunnels": 0,
+      "dns_changes": 0,
+      "notes": "Code-only upload preserves Durable Objects, secrets, existing encrypted device pairing and OAuth. Existing relay protocol and separate Workspace MCP issuer/resource preserved; portal is a navigation and connection entry point, not a replacement authentication server."
     }
   }
 }
