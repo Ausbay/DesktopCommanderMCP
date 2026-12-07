@@ -1,6 +1,6 @@
 {
   "project": "ShareZip Desktop Commander",
-  "phase": "build initiated",
+  "phase": "custom local MCP verified",
   "branding_document_commit": "c643301175e56e0132e9da44775d06b5176e447f",
   "devices": {
     "debian": {
@@ -16,11 +16,11 @@
   },
   "gates": {
     "custom_build": "pending",
-    "custom_mcp_execution": "pending",
-    "owner_authentication": "pending",
+    "custom_mcp_execution": "PASS both devices",
+    "owner_authentication": "not independently verified",
     "existing_services": "not modified"
   },
-  "next": "Transfer lockfile with larger chunks or authenticated git transport; verify hash, commit both dependency files, sync Windows, test custom MCP stdio.",
+  "next": "Synchronize security lockfile, verify owner-only configuration and configure local MCP clients; no plugin requested.",
   "security": {
     "local_commit": "9b0b291006d5a743a2d508848d3ba9ac15d3fc5e",
     "critical": 0,
@@ -33,5 +33,25 @@
   "branding": {
     "commit": "8538e4e87775fa8a66f6fe931ea4045bee9c16f8",
     "windows_build": "PASS exit 0 before security update"
+  },
+  "custom_mcp": {
+    "identity": "sharezip-desktop-commander",
+    "version": "0.3.5",
+    "transport": "stdio",
+    "debian": {
+      "tools": 25,
+      "hostname": "debian",
+      "client_pid": 628892,
+      "command_pid": 628928,
+      "result": "PASS"
+    },
+    "windows": {
+      "tools": 25,
+      "hostname": "Kells",
+      "client_pid": 32068,
+      "command_pid": 13004,
+      "result": "PASS",
+      "exit_code": 0
+    }
   }
 }
