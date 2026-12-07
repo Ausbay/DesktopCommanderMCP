@@ -5,6 +5,7 @@ from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, Re
 from mcp.server.transport_security import TransportSecuritySettings
 from oauth_hardened import SecureOwnerOAuthProvider
 from chatgpt_compat import ChatGPTCompatibility
+from workspace_terminal import workspace_command
 
 ROOT=Path('/home/rohan/ShareZip/WorkspaceMCP/workspace')
 MAX_FILE=262144
@@ -100,6 +101,7 @@ def file_edit(path:str,content:str)->dict:
         try:os.unlink(tmp,dir_fd=parent)
         except FileNotFoundError:pass
         os.close(parent)
+mcp.tool()(workspace_command)
 mcp.custom_route('/owner/consent',methods=['GET','POST'])(provider.consent)
 app=ChatGPTCompatibility(mcp.streamable_http_app())
 if __name__=='__main__':
