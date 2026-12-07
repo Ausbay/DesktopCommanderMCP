@@ -16,6 +16,7 @@ PUBLIC_CLIENT = {
     "token_endpoint_auth_method": "none",
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
+    "scope": "workspace:files workspace:execute",
 }
 AUTH_META = "/.well-known/oauth-authorization-server"
 PROTECTED = "/.well-known/oauth-protected-resource"
@@ -58,6 +59,7 @@ class ChatGPTCompatibility:
                             if "none" not in methods:
                                 methods.append("none")
                             metadata["authorization_response_iss_parameter_supported"]=True
+                            metadata["scopes_supported"]=sorted(set(metadata.get("scopes_supported") or []) | {"workspace:files","workspace:execute"})
                             body=json.dumps(metadata,separators=(",",":")).encode()
                             start["headers"]=[(k,v) for k,v in start["headers"] if k.lower() not in (b"content-length",b"cache-control")]
                             start["headers"] += [(b"content-length",str(len(body)).encode()),(b"cache-control",b"no-store")]
