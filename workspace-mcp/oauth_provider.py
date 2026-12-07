@@ -156,7 +156,8 @@ class OwnerOAuthProvider(OAuthAuthorizationServerProvider[AuthorizationCode, Ref
         if request.method == 'GET':
             safe = html.escape
             form = ('<!doctype html><title>ShareZip owner authorization</title><h1>Authorize '+safe(client_id)+'</h1>'
-                    '<p>Access to the restricted Universal Execution MCP workspace.</p>'
+                    '<p>Access to the restricted ShareZip workspace.</p>'
+                    + ('<p>Requested permissions: '+safe(' '.join(params.scopes or []))+'</p><p>Command permission allows isolated workspace execution, not host administration or network access.</p>' if client_id == 'sharezip-chatgpt' else '') +
                     '<form method="post" action="/owner/consent">'
                     '<input type="hidden" name="request" value="'+safe(rid)+'">'
                     '<label>Owner access token <input type="password" name="owner_secret" required autocomplete="off"></label>'
