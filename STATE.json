@@ -84,5 +84,24 @@
       }
     },
     "remote_dependency_commit": "pending"
+  },
+  "packaging": {
+    "linux": {
+      "path": "/home/rohan/ShareZip/distributions/sharezip-desktop-commander-linux.tar.gz",
+      "sha256": "799f866f88dcadc2e4dcfb3ae7214353d3d329c913fef7565a704fd02ea8abd5",
+      "contents": [
+        "dist/index.js",
+        "package.json",
+        "LICENSE"
+      ],
+      "exit_code": 0
+    },
+    "windows": {
+      "pid": 41548,
+      "path": "C:\\Users\\Rohan\\ShareZip\\distributions\\sharezip-desktop-commander-windows.zip",
+      "status": "pending checksum and archive listing"
+    },
+    "requires_node": "22.12 or later",
+    "extraction_smoke_test": "pending"
   }
 }
