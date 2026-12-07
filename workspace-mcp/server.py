@@ -2,6 +2,7 @@ import os, stat, secrets, re
 from pathlib import Path
 from mcp.server.fastmcp import FastMCP
 from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
+from mcp.server.transport_security import TransportSecuritySettings
 from oauth_hardened import SecureOwnerOAuthProvider
 
 ROOT=Path('/home/rohan/ShareZip/WorkspaceMCP/workspace')
@@ -34,7 +35,8 @@ def checked_file(fd,name):
 provider=SecureOwnerOAuthProvider.configured()
 mcp=FastMCP('ShareZip Workspace',host='127.0.0.1',port=18769,stateless_http=True,json_response=True,
     auth_server_provider=provider,
-    auth=AuthSettings(issuer_url='http://127.0.0.1:18769',resource_server_url='http://127.0.0.1:18769/mcp',
+    transport_security=TransportSecuritySettings(allowed_hosts=['workspace-mcp.sharezip.com.au','127.0.0.1:18769','localhost:18769'],allowed_origins=['https://workspace-mcp.sharezip.com.au']),
+    auth=AuthSettings(issuer_url='https://workspace-mcp.sharezip.com.au',resource_server_url='https://workspace-mcp.sharezip.com.au/mcp',
         client_registration_options=ClientRegistrationOptions(enabled=False),
         revocation_options=RevocationOptions(enabled=True),validate_token_resource=True))
 @mcp.tool()
