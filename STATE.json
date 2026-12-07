@@ -160,7 +160,7 @@
   "workspace_mcp": {
     "date": "2026-12-07",
     "device": "debian",
-    "deployment": "localhost-only",
+    "deployment": "public HTTPS active via dedicated Cloudflare Tunnel in Share Zip account",
     "path": "/home/rohan/ShareZip/WorkspaceMCP",
     "port": 18769,
     "service": "sharezip-workspace-mcp.service",
@@ -180,10 +180,15 @@
       "oauth_metadata": "PASS HTTP 200",
       "authenticated_tools_list": "PASS HTTP 200; four tools",
       "systemd_reboot_persistence": "enabled; reboot itself not tested",
-      "secure_https": "NOT DEPLOYED",
-      "private_plugin": "NOT CREATED",
-      "device_authorization_end_to_end": "NOT TESTED",
-      "oauth_full_pkce_flow": "NOT RETESTED for port 18769"
+      "secure_https": "PASS; dedicated healthy tunnel connection and public OAuth metadata HTTP 200",
+      "private_plugin": "NOT CREATED; plugin auth client registration/credential handoff not yet configured",
+      "device_authorization_end_to_end": "NOT VERIFIED; this server exposes OAuth authorization-code + PKCE, not OAuth device-code grant",
+      "oauth_full_pkce_flow": "NOT RETESTED for port 18769",
+      "external_issuer_and_resource_audience": "PASS; HTTPS issuer and resource URL",
+      "host_header_security": "PASS; explicit DNS-rebinding allowed host and origin allowlists",
+      "authenticated_remote_workspace_operations": "PASS; remote HTTPS create/read/edit/read, HTTP 200",
+      "oauth_pkce_s256": "PASS; live authorization request, owner-consent flow, state validation, code exchange with verifier, bearer tools/list. Test used a temporary test password hash and restored original owner password hash.",
+      "owner_password": "Original password hash restored unchanged after PKCE test"
     },
     "github_source_commits": [
       "b7cba299f46518a8482aff094b9e822976c81b9a",
@@ -191,6 +196,23 @@
       "2ac636aa82c1f1af41f1632ea6597ded8b701c33",
       "f1bd253d270e4762e84455cec206eb07382b0604"
     ],
-    "next": "Verify device-auth and full PKCE flow; configure protected HTTPS only in Share Zip Cloudflare account; create private ChatGPT plugin; verify remote read/write."
+    "next": "Implement supported ChatGPT private plugin OAuth client registration and verify device authorization or explicitly document unsupported grant before final plugin release.",
+    "hostname": "workspace-mcp.sharezip.com.au",
+    "tunnel_id": "500a13d5-14cf-4995-a851-a4f4bdcc876f",
+    "tunnel_service": "sharezip-workspace-mcp-tunnel.service",
+    "dns_record_id": "0f374f647f52cbe9d6a3001d89bbec36",
+    "bypass_route_id": "a5463f9354bd402bbbad12ca0056d46e",
+    "account_id": "3976c4305b0ea11ce949ca034ac7c89c",
+    "zone_id": "19ec17db65123575bec1e009af46b85b",
+    "security_note": "Added exact hostname Worker route with no script to bypass existing wildcard sharezip-spawn route; did not alter existing route or Workers. Dedicated tunnel only.",
+    "cloudflare_changes": {
+      "account": "Share Zip",
+      "new_tunnel": "sharezip-workspace-mcp",
+      "new_hostname": "workspace-mcp.sharezip.com.au",
+      "new_dns_record": "0f374f647f52cbe9d6a3001d89bbec36",
+      "exact_worker_bypass_route": "a5463f9354bd402bbbad12ca0056d46e",
+      "existing_tunnels_and_routes": "preserved"
+    },
+    "github_latest": "e0372ee117e66c0b0ffbb83f71fb488162956822"
   }
 }
